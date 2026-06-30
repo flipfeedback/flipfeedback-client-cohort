@@ -1,0 +1,161 @@
+---
+const props = [
+  {
+    accent: "coral",
+    title: "Programs, not PDFs",
+    body: "Build a repeatable onboarding path once. Each new hire moves through the same guided milestones, so quality does not depend on who happened to have time that week.",
+  },
+  {
+    accent: "amber",
+    title: "Cohorts beat solo ramps",
+    body: "New hires start in small groups and progress together. Shared checkpoints and peer accountability cut the silent, stuck first weeks that quietly burn goodwill.",
+  },
+  {
+    accent: "teal",
+    title: "Managers see the ramp",
+    body: "A live view of every cohort: who is on track, where people stall, and which steps need a rewrite. Spot a struggling hire in week two, not at the 90-day review.",
+  },
+];
+
+const steps = [
+  { n: "01", t: "Design the path", d: "Map your real ramp into milestones with our templates, or import an existing checklist." },
+  { n: "02", t: "Launch a cohort", d: "Group incoming hires, assign mentors, and kick off with a shared start date." },
+  { n: "03", t: "Guide and measure", d: "Automated nudges keep people moving; dashboards show managers where to step in." },
+  { n: "04", t: "Iterate quarterly", d: "Outcome data tells you which steps to cut, expand, or rewrite for the next cohort." },
+];
+---
+
+<section class="section" id="value">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why teams switch to Cohort Labs</span>
+      <h2>Onboarding that actually compounds.</h2>
+      <p class="lead">
+        Most onboarding is a doc dump and a calendar full of intro calls. Cohort Labs makes
+        it a measurable program you improve every quarter.
+      </p>
+    </div>
+
+    <div class="prop-grid">
+      {
+        props.map((p) => (
+          <article class={`prop accent-${p.accent}`}>
+            <div class="prop-mark" aria-hidden="true" />
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section how" id="how">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From scattered to structured in four steps.</h2>
+    </div>
+    <ol class="steps">
+      {
+        steps.map((s) => (
+          <li class="step">
+            <span class="step-n">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p class="muted">{s.d}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .section-head {
+    max-width: 640px;
+    margin-bottom: 44px;
+  }
+  .section-head h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  }
+
+  .prop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .prop {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 30px 28px;
+    box-shadow: var(--shadow-soft);
+  }
+  .prop-mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+  }
+  .accent-coral .prop-mark { background: linear-gradient(135deg, var(--coral), var(--amber)); }
+  .accent-amber .prop-mark { background: linear-gradient(135deg, var(--amber), #ffd27a); }
+  .accent-teal .prop-mark { background: linear-gradient(135deg, var(--teal), #57c9bb); }
+  .prop h3 {
+    font-size: 1.3rem;
+  }
+  .prop p {
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .how {
+    background: var(--paper-alt);
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    counter-reset: step;
+  }
+  .step {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+  }
+  .step-n {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--coral-deep);
+    background: rgba(255, 107, 74, 0.12);
+    border-radius: 10px;
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+  .step h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .step p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 900px) {
+    .prop-grid,
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .prop-grid,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

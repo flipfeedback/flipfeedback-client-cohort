@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cohort.flipfeedback.com/sitemap-index.xml

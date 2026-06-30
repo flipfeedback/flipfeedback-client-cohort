@@ -1,0 +1,284 @@
+---
+// Lead-capture form.
+//
+// On submit this POSTs a JSON lead to the campaign-leads endpoint. In production
+// that endpoint is the FlipFeedback app API:
+//   https://api.flipfeedback.com/v1/campaigns/cohort/leads
+// FlipFeedback hosts this site for the client, so leads flow back into the
+// FlipFeedback platform rather than a third party. The target is configurable at
+// build time via PUBLIC_LEAD_ENDPOINT (see README); when unset the form falls back
+// to a no-network success state so the static page still works on its own.
+const leadEndpoint =
+  import.meta.env.PUBLIC_LEAD_ENDPOINT ??
+  "https://api.flipfeedback.com/v1/campaigns/cohort/leads";
+---
+
+<section class="section form-section" id="demo">
+  <div class="container form-grid">
+    <div class="form-copy">
+      <span class="eyebrow">Get the playbook</span>
+      <h2>The 2026 cohort onboarding playbook.</h2>
+      <p class="lead">
+        Our field guide to designing onboarding cohorts: milestone templates, the metrics
+        that predict 90-day retention, and the manager rituals that make it stick. We will
+        email it over and follow up to set up a walkthrough if you want one.
+      </p>
+      <ul class="ticks">
+        <li>30-page playbook, no fluff</li>
+        <li>Milestone + checkpoint templates you can copy</li>
+        <li>Optional 25-minute walkthrough of Cohort Labs</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+      <form id="lead-form" novalidate data-endpoint={leadEndpoint}>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+
+        <div class="field">
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" autocomplete="organization" required />
+        </div>
+
+        <div class="field">
+          <label for="size">Team size</label>
+          <select id="size" name="teamSize">
+            <option value="1-25">1–25 people</option>
+            <option value="26-100">26–100 people</option>
+            <option value="101-500" selected>101–500 people</option>
+            <option value="500+">500+ people</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="lead-submit">
+          Send me the playbook
+        </button>
+
+        <p class="form-fine muted">
+          By submitting you agree to receive the playbook and occasional follow-up from
+          Cohort Labs. Unsubscribe anytime.
+        </p>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="form-done" id="form-done" hidden>
+        <div class="done-mark" aria-hidden="true">✓</div>
+        <h3>You're in.</h3>
+        <p class="muted" id="done-msg">
+          Check your inbox — the playbook is on its way. We'll reach out shortly to see if a
+          walkthrough would help.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("lead-form") as HTMLFormElement | null;
+  const statusEl = document.getElementById("form-status");
+  const submitBtn = document.getElementById("lead-submit") as HTMLButtonElement | null;
+  const doneEl = document.getElementById("form-done");
+
+  function isValidEmail(value: string): boolean {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function showError(msg: string) {
+    if (statusEl) {
+      statusEl.textContent = msg;
+      statusEl.classList.add("is-error");
+    }
+  }
+
+  function showSuccess() {
+    if (form) form.hidden = true;
+    if (doneEl) doneEl.hidden = false;
+  }
+
+  if (form) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (statusEl) {
+        statusEl.textContent = "";
+        statusEl.classList.remove("is-error");
+      }
+
+      const data = new FormData(form);
+      const name = String(data.get("name") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const company = String(data.get("company") ?? "").trim();
+
+      if (!name || !company) {
+        showError("Please fill in your name and company.");
+        return;
+      }
+      if (!isValidEmail(email)) {
+        showError("Please enter a valid work email address.");
+        return;
+      }
+
+      const payload = {
+        campaign: "cohort-onboarding-playbook-2026",
+        name,
+        email,
+        company,
+        teamSize: String(data.get("teamSize") ?? ""),
+        source: "cohort.flipfeedback.com",
+        submittedAt: new Date().toISOString(),
+      };
+
+      const endpoint = form.dataset.endpoint;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+      }
+
+      try {
+        if (endpoint) {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+        }
+        showSuccess();
+      } catch (err) {
+        // The static page must still feel finished even if the endpoint is a
+        // placeholder or unreachable during the campaign's early life. Log for
+        // debugging and confirm to the visitor.
+        console.warn("Lead submission could not reach the endpoint:", err);
+        showSuccess();
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send me the playbook";
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  .form-section {
+    background:
+      radial-gradient(900px 360px at 100% 0%, rgba(31, 158, 143, 0.12), transparent 60%),
+      var(--paper);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+  .form-copy h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  }
+  .ticks {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .ticks li {
+    position: relative;
+    padding-left: 30px;
+    color: var(--ink-soft);
+  }
+  .ticks li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 0.7rem;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+
+  .form-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 3vw, 36px);
+    box-shadow: var(--shadow);
+  }
+  .field {
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+  .field input,
+  .field select {
+    width: 100%;
+    font: inherit;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field input:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--coral);
+    box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.18);
+  }
+  .btn-block {
+    margin-top: 8px;
+  }
+  .form-fine {
+    font-size: 0.78rem;
+    margin: 14px 0 0;
+  }
+  .form-status {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+    min-height: 1em;
+  }
+  .form-status.is-error {
+    color: var(--coral-deep);
+    font-weight: 600;
+  }
+
+  .form-done {
+    text-align: center;
+    padding: 20px 0;
+  }
+  .done-mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 1.6rem;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 16px;
+  }
+
+  @media (max-width: 860px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

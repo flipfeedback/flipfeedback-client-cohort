@@ -1,0 +1,112 @@
+---
+import Logo from "./Logo.astro";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Cohort Labs home">
+        <Logo />
+        <span>Cohort Labs</span>
+      </a>
+      <p class="muted">Cohort-based onboarding for fast-growing teams.</p>
+    </div>
+
+    <nav class="footer-cols" aria-label="Footer">
+      <div>
+        <h4>Product</h4>
+        <a href="#how">How it works</a>
+        <a href="#value">Why cohorts</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#proof">Customers</a>
+        <a href="#demo">Get the playbook</a>
+        <a href="mailto:hello@cohortlabs.example">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container footer-bottom">
+    <span class="muted">&copy; {year} Cohort Labs. All rights reserved.</span>
+    <span class="muted hosted">
+      Campaign site hosted by <a href="https://flipfeedback.com">FlipFeedback</a>.
+    </span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding-block: 56px 28px;
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(253, 251, 247, 0.12);
+  }
+  .footer-brand {
+    max-width: 280px;
+  }
+  .footer-brand .brand {
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .footer-brand .muted {
+    color: rgba(253, 251, 247, 0.65);
+    font-size: 0.92rem;
+  }
+  .footer-cols {
+    display: flex;
+    gap: 56px;
+  }
+  .footer-cols h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(253, 251, 247, 0.55);
+    margin-bottom: 14px;
+  }
+  .footer-cols a {
+    display: block;
+    color: rgba(253, 251, 247, 0.85);
+    font-size: 0.95rem;
+    margin-bottom: 9px;
+  }
+  .footer-cols a:hover {
+    color: var(--amber);
+    text-decoration: none;
+  }
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    justify-content: space-between;
+    padding-top: 22px;
+  }
+  .footer-bottom .muted {
+    color: rgba(253, 251, 247, 0.5);
+    font-size: 0.85rem;
+  }
+  .footer-bottom a {
+    color: rgba(253, 251, 247, 0.75);
+  }
+
+  @media (max-width: 620px) {
+    .footer-cols {
+      gap: 36px;
+    }
+  }
+</style>

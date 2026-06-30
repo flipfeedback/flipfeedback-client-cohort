@@ -1,0 +1,155 @@
+---
+const tiers = [
+  {
+    name: "Starter",
+    price: "$0",
+    cadence: "to pilot",
+    blurb: "Run one cohort and prove the model with your next batch of hires.",
+    features: ["1 active cohort", "Milestone templates", "Manager dashboard", "Email support"],
+    cta: "Start a pilot",
+    featured: false,
+  },
+  {
+    name: "Growth",
+    price: "$6",
+    cadence: "per hire / month",
+    blurb: "For teams onboarding continuously across functions.",
+    features: [
+      "Unlimited cohorts",
+      "Custom milestone paths",
+      "Outcome analytics + exports",
+      "Slack & HRIS integrations",
+      "Priority support",
+    ],
+    cta: "Book a demo",
+    featured: true,
+  },
+  {
+    name: "Scale",
+    price: "Custom",
+    cadence: "annual",
+    blurb: "For large orgs with security, SSO, and rollout needs.",
+    features: ["Everything in Growth", "SSO / SAML", "Dedicated success manager", "Onboarding program design"],
+    cta: "Talk to sales",
+    featured: false,
+  },
+];
+---
+
+<section class="section pricing" id="pricing">
+  <div class="container">
+    <div class="section-head center" style="margin-inline:auto">
+      <span class="eyebrow">Pricing</span>
+      <h2>Pay for hires you ramp, not seats you don't.</h2>
+    </div>
+
+    <div class="tier-grid">
+      {
+        tiers.map((t) => (
+          <article class={`tier${t.featured ? " tier-featured" : ""}`}>
+            {t.featured && <span class="tier-badge">Most popular</span>}
+            <h3>{t.name}</h3>
+            <p class="tier-price">
+              <strong>{t.price}</strong> <span class="muted">{t.cadence}</span>
+            </p>
+            <p class="tier-blurb muted">{t.blurb}</p>
+            <ul class="tier-features">
+              {t.features.map((f) => <li>{f}</li>)}
+            </ul>
+            <a class={`btn ${t.featured ? "btn-primary" : "btn-ghost"} btn-block`} href="#demo">
+              {t.cta}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing {
+    background: var(--paper-alt);
+  }
+  .section-head.center h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    max-width: 18ch;
+    margin-inline: auto;
+  }
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+  .tier {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+  }
+  .tier-featured {
+    border-color: var(--coral);
+    box-shadow: var(--shadow);
+    transform: translateY(-6px);
+  }
+  .tier-badge {
+    position: absolute;
+    top: -12px;
+    left: 28px;
+    background: var(--coral);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .tier h3 {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+  .tier-price strong {
+    font-family: var(--font-display);
+    font-size: 2rem;
+  }
+  .tier-blurb {
+    font-size: 0.95rem;
+    min-height: 3em;
+  }
+  .tier-features {
+    list-style: none;
+    margin: 18px 0 26px;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+    flex: 1;
+  }
+  .tier-features li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .tier-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  @media (max-width: 900px) {
+    .tier-grid {
+      grid-template-columns: 1fr;
+      max-width: 440px;
+      margin-inline: auto;
+    }
+    .tier-featured {
+      transform: none;
+    }
+  }
+</style>

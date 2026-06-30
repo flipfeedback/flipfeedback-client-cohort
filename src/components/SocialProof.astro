@@ -1,0 +1,107 @@
+---
+const logos = ["Northwind", "Brightloom", "Parallel", "Hearth & Co.", "Vantage Six", "Lumen Bank"];
+
+const quotes = [
+  {
+    body: "We were re-explaining the same first-week setup to every hire. Cohort Labs turned that chaos into one program our managers actually trust. New engineers ship a real change by week two now.",
+    name: "Dana Okafor",
+    role: "VP People, Brightloom",
+  },
+  {
+    body: "The cohort model is the unlock. People ramp better when they ramp together, and we finally have data on where the ramp breaks instead of guessing.",
+    name: "Marcus Reyes",
+    role: "Head of Eng Enablement, Parallel",
+  },
+];
+---
+
+<section class="section proof" id="proof">
+  <div class="container">
+    <p class="logos-label">Trusted by people and enablement teams at</p>
+    <div class="logos" role="list">
+      {logos.map((l) => <span class="logo" role="listitem">{l}</span>)}
+    </div>
+
+    <div class="quote-grid">
+      {
+        quotes.map((q) => (
+          <figure class="quote">
+            <blockquote>“{q.body}”</blockquote>
+            <figcaption>
+              <span class="q-name">{q.name}</span>
+              <span class="q-role">{q.role}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .logos-label {
+    text-align: center;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(253, 251, 247, 0.6);
+    margin-bottom: 22px;
+  }
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 40px;
+    margin-bottom: 64px;
+    opacity: 0.9;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: rgba(253, 251, 247, 0.78);
+    letter-spacing: -0.01em;
+  }
+
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .quote {
+    margin: 0;
+    background: var(--ink-soft);
+    border: 1px solid rgba(253, 251, 247, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 32px 30px;
+  }
+  blockquote {
+    margin: 0 0 22px;
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-top: 1px solid rgba(253, 251, 247, 0.14);
+    padding-top: 16px;
+  }
+  .q-name {
+    font-weight: 600;
+  }
+  .q-role {
+    font-size: 0.88rem;
+    color: rgba(253, 251, 247, 0.6);
+  }
+
+  @media (max-width: 760px) {
+    .quote-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

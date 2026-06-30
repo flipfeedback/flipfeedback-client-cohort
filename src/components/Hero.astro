@@ -1,0 +1,196 @@
+---
+// Campaign hero. CTA scrolls to the lead-capture form.
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Cohort-based onboarding</span>
+      <h1>Turn new hires into contributors in weeks, not quarters.</h1>
+      <p class="lead">
+        Cohort Labs runs structured onboarding programs that move your new hires through
+        guided milestones together. Less time lost to scattered docs and silent first
+        weeks, more time shipping.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demo">Get the 2026 onboarding playbook</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+
+      <ul class="hero-stats" aria-label="Program outcomes">
+        <li>
+          <strong>41%</strong>
+          <span>faster time-to-first-contribution</span>
+        </li>
+        <li>
+          <strong>3.2&times;</strong>
+          <span>more 90-day retention vs. ad-hoc onboarding</span>
+        </li>
+        <li>
+          <strong>12k+</strong>
+          <span>new hires onboarded through cohorts</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="card-stack">
+        <div class="ring-card r1">
+          <span class="dot"></span> Week 1 · Foundations
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+        <div class="ring-card r2">
+          <span class="dot dot-amber"></span> Week 2 · Your first PR
+          <div class="bar"><i style="width:72%"></i></div>
+        </div>
+        <div class="ring-card r3">
+          <span class="dot dot-teal"></span> Week 3 · Owning a feature
+          <div class="bar"><i style="width:38%"></i></div>
+        </div>
+        <div class="cohort-pill">
+          <span class="ava a1"></span><span class="ava a2"></span><span class="ava a3"></span>
+          <span class="ava a4"></span>
+          <em>Spring cohort · 14 in progress</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(1200px 480px at 88% -10%, rgba(255, 182, 72, 0.28), transparent 60%),
+      radial-gradient(900px 420px at -5% 30%, rgba(255, 107, 74, 0.18), transparent 55%),
+      var(--paper);
+    padding-block: clamp(56px, 8vw, 96px);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    font-weight: 800;
+    margin-bottom: 18px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 26px 0 36px;
+  }
+  .hero-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .hero-stats strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    color: var(--ink);
+  }
+  .hero-stats span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Visual */
+  .card-stack {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    padding: 10px;
+  }
+  .ring-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-soft);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: grid;
+    gap: 10px;
+  }
+  .r1 { transform: rotate(-1.5deg); }
+  .r2 { transform: rotate(1deg) translateX(14px); }
+  .r3 { transform: rotate(-0.5deg); }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--coral);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .dot-amber { background: var(--amber); }
+  .dot-teal { background: var(--teal); }
+  .bar {
+    height: 7px;
+    background: var(--paper-alt);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--coral), var(--amber));
+    border-radius: 99px;
+  }
+  .cohort-pill {
+    margin-top: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    box-shadow: var(--shadow);
+  }
+  .cohort-pill em {
+    font-style: normal;
+    font-size: 0.8rem;
+    margin-left: 8px;
+  }
+  .ava {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    margin-left: -8px;
+  }
+  .ava:first-of-type { margin-left: 0; }
+  .a1 { background: var(--coral); }
+  .a2 { background: var(--amber); }
+  .a3 { background: var(--teal); }
+  .a4 { background: #c98bdc; }
+
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-visual {
+      order: -1;
+      max-width: 420px;
+    }
+  }
+  @media (max-width: 520px) {
+    .hero-stats {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+</style>
