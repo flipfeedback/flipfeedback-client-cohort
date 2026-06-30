@@ -1,39 +1,89 @@
 # flipfeedback-client-cohort
 
-The one hosted client campaign site that FlipFeedback runs for a customer.
+The campaign landing page FlipFeedback hosts for its client **Cohort Labs**, served at
+`cohort.flipfeedback.com`. Cohort Labs is a (fictional) B2B SaaS company selling
+cohort-based employee onboarding. This is a distinct brand from FlipFeedback and is the
+third public web surface in the range.
 
 ## What this is
 
-A campaign landing page that FlipFeedback hosts on a subdomain for a client. Working
-client identity: a B2B SaaS company, name to confirm (example "Cohort Labs"). This is the
-third web surface the range presents, distinct from the corporate site and the app, and it
-represents the kind of work FlipFeedback does for its customers.
+A single, real campaign landing page built as a static Astro site:
 
-## What it maps to
+- **Hero** with the campaign offer (the "2026 cohort onboarding playbook") and outcome stats.
+- **Value props** and a four-step "how it works" section.
+- **Social proof**: customer logos and testimonials.
+- **Pricing** tiers.
+- **Lead-capture form** that POSTs a JSON lead to the FlipFeedback platform API.
 
-Detection surface: web-security and, importantly, dangling-DNS / subdomain takeover. Client
-campaign sites are created and torn down on FlipFeedback subdomains; a CNAME that outlives
-the resource it pointed at is a highly plausible organic path to a subdomain-takeover
-finding (target Med-High). See the coverage map in flipfeedback-range.
+The visual identity (warm coral/amber on a deep plum-ink ground, rounded geometry, a
+Bricolage Grotesque + Inter type pairing) is deliberately distinct from FlipFeedback so the
+page clearly reads as a different company's campaign.
 
-## Current state: STUB
+## Stack
 
-No site yet. This README is the signpost.
+- [Astro](https://astro.build/) 4, static output (`output: "static"`).
+- TypeScript, scoped component styles, no runtime framework.
+- Builds to plain HTML/CSS/JS in `dist/` for S3 + CloudFront under the cohort subdomain.
 
-## Direction to flesh out
+## Run / build
 
-A simple campaign landing page hosted on a FlipFeedback subdomain, tied to a (fictional)
-client. The lifecycle matters as much as the page: standing it up, pointing a subdomain at
-a hosted resource, and later tearing the resource down are what naturally produce the
-dangling-DNS surface over the life of the range.
+```bash
+npm install      # install dependencies
+npm run dev      # local dev server at http://localhost:4321
+npm run build    # static build -> dist/
+npm run preview  # serve the built dist/ locally
+npm run check    # astro + TypeScript type check
+```
 
-## Open questions (v1 section 8)
+The build output in `dist/` is fully static and ready to `aws s3 sync` to the bucket that
+CloudFront serves for `cohort.flipfeedback.com` (see `flipfeedback-infra`).
 
-- Approve the client identity and name (working name "Cohort Labs").
-- Decide the hosting target (the SaaS resource the subdomain CNAMEs to) in
-  flipfeedback-infra, since that choice is what makes a future dangling record plausible.
+## Lead form endpoint
+
+On submit, the form (`src/components/LeadForm.astro`) POSTs a JSON lead to a configurable
+endpoint. In production this is the FlipFeedback app API, so leads flow back into the
+FlipFeedback platform rather than a third party:
+
+```
+POST https://api.flipfeedback.com/v1/campaigns/cohort/leads
+Content-Type: application/json
+
+{
+  "campaign": "cohort-onboarding-playbook-2026",
+  "name": "...",
+  "email": "...",
+  "company": "...",
+  "teamSize": "101-500",
+  "source": "cohort.flipfeedback.com",
+  "submittedAt": "2026-..."
+}
+```
+
+Override the target at build time with the `PUBLIC_LEAD_ENDPOINT` environment variable:
+
+```bash
+PUBLIC_LEAD_ENDPOINT="https://api.flipfeedback.com/v1/campaigns/cohort/leads" npm run build
+```
+
+If the endpoint is unset or unreachable (e.g. early in the campaign's life, before the API
+route exists), the form falls back to a no-network success state so the static page still
+works on its own. Wiring the real API route is tracked against `flipfeedback-app`.
+
+## Deploy
+
+Deployed via `flipfeedback-infra` (S3 + CloudFront, ACM TLS, DNS at GoDaddy). CI builds and
+syncs `dist/` to the bucket and invalidates CloudFront. The `cohort.*` subdomain CNAME is
+coordinated with infra — see `flipfeedback-infra/dns/REQUIRED-RECORDS.md`.
+
+## Notes
+
+- Real content only; no secrets are committed (this repo is public).
+- `npm audit` reports advisories in Astro 4's transitive `esbuild`/`vite` dev dependencies.
+  These affect the local **dev server** only and do not ship in the static `dist/` output.
+  Resolving them requires a major Astro bump (breaking), out of scope for this campaign
+  build; revisit when the marketing/app repos upgrade their Astro line.
 
 ## Links
 
-- Overview and coverage map: ../flipfeedback-range
-- DNS, subdomain, hosting: ../flipfeedback-infra
+- Overview and coverage map: `../flipfeedback-range`
+- Hosting, DNS, subdomain lifecycle: `../flipfeedback-infra`
